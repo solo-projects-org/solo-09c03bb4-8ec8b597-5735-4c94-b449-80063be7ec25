@@ -1,0 +1,15 @@
+services:
+  handoff:
+    build: .
+    image: handoff-service:1.0.0
+    container_name: handoff-service
+    ports:
+      - "8000:8000"
+    environment:
+      HANDOFF_DB_PATH: /data/handoff.db
+    volumes:
+      - handoff-data:/data
+    restart: unless-stopped
+
+volumes:
+  handoff-data:
